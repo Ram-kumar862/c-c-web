@@ -76,28 +76,47 @@ int main() {
 <div class="d-flex flex-wrap gap-2 mt-3"><span class="badge bg-primary p-2">C</span><span class="badge bg-info text-dark p-2">C++</span><span class="badge bg-warning text-dark p-2">OOP</span><span class="badge bg-success p-2">STL</span><span class="badge bg-danger p-2">DSA</span><span class="badge bg-light text-dark p-2">Pointers</span></div>
 </div></div>
 </div></div></header>
-<!-- COMPANY LOGO MARQUEE -->
-<!-- ORIGINAL COLOR LOGO MARQUEE -->
 <style>
 .logo-strip{background:#fff;overflow:hidden}
-.marquee{overflow:hidden;
+.marquee{overflow:hidden;width:100%;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
 }
-.marquee-track{display:flex;gap:20px;width:max-content;animation:scroll 22s linear infinite}
+.marquee-track{display:flex;align-items:center;gap:20px;width:max-content;animation:scroll 22s linear infinite;will-change:transform}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .logo-item{
   display:flex;align-items:center;gap:10px;flex-shrink:0;
-  padding:12px 22px;border-radius:14px;transition:.3s;cursor:pointer;
-  /* grayscale remove panniten - original color varum */
+  min-height:56px;padding:10px 18px;border-radius:14px;transition:.3s;cursor:pointer;
 }
 .logo-item img{width:36px;height:36px;object-fit:contain;border-radius:8px}
-.logo-item svg{flex-shrink:0}
+.logo-item svg{flex-shrink:0;width:32px;height:32px}
 .logo-item span{font-weight:800;font-size:20px;white-space:nowrap}
 .logo-item:hover{background:#f8fafc;box-shadow:0 10px 25px rgba(0,0,0,.10);transform:translateY(-3px)}
 .google span:nth-child(1){color:#4285F4}.google span:nth-child(2){color:#EA4335}.google span:nth-child(3){color:#FBBC05}.google span:nth-child(4){color:#4285F4}.google span:nth-child(5){color:#34A853}.google span:nth-child(6){color:#EA4335}
-.microsoft{color:#737373}.amazon{color:#232F3E}.meta{color:#0082FB}.flipkart{color:#2874F0}.adobe{color:#ED1C24}.tcs{color:#E31837}.infosys{color:#007CC3}
+.microsoft{color:#737373}.amazon{color:#232F3E}.meta{color:#0082FB}.flipkart{color:#2874F0}.tcs{color:#E31837}.infosys{color:#007CC3}
+
+@media (max-width:768px){
+  .logo-strip{padding:1.5rem 0!important}
+  .logo-strip p{margin-bottom:1.25rem!important;padding:0 1rem;letter-spacing:2px!important}
+  .marquee-track{gap:12px;animation-duration:18s}
+  .logo-item{gap:8px;min-height:48px;padding:8px 14px;border-radius:12px}
+  .logo-item svg{width:28px;height:28px}
+  .logo-item span{font-size:17px}
+}
+
+@media (max-width:480px){
+  .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .marquee-track{gap:8px}
+  .logo-item{min-height:44px;padding:7px 12px}
+  .logo-item svg{width:24px;height:24px}
+  .logo-item span{font-size:15px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .marquee-track{animation-duration:60s}
+  .logo-item{transition:none}
+}
 </style>
 
 <div class="logo-strip py-4 border-top border-bottom">
@@ -138,22 +157,13 @@ int main() {
       </svg>
       <span class="flipkart">Flipkart</span>
     </div>
-    <div class="logo-item"><img src="https://logo.clearbit.com/adobe.com" alt="Adobe"><span class="adobe">Adobe</span></div>
-    <div class="logo-item">
-      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="color:#E31837">
+        <div class="logo-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="color:#21b0f3">
         <path fill="currentColor" d="M24 16.262c0-1.305-.522-2.174-1.827-3.088l-1.785-1.24c-.033-.022-.06-.045-.092-.068c-.629-.473-.91-.912-.91-1.43c0-.696.567-1.13 1.371-1.13c1.022 0 1.503.477 2.111.477c.479 0 .805-.326.805-.804c0-.348-.174-.631-.631-.848c-.718-.348-1.503-.48-2.35-.48c-.892 0-1.676.262-2.241.697v-.001a4 4 0 0 0-.326.283l-.008.01c-.65.695-1.19 1.714-1.623 3.145l-.501 1.652c-.893 2.912-2.306 4.304-4.504 4.304c-2.415 0-3.938-1.675-3.938-4.153v.026v-.025c0-2.468 1.509-4.159 3.69-4.174l.03-.002a4.9 4.9 0 0 1 2.089.457c.282.13.522.174.74.174c.1 0 .192-.017.279-.041c.362-.103.592-.408.592-.83c0-.326-.196-.653-.653-.87c-.827-.414-1.894-.653-3.046-.653c-.86 0-1.653.152-2.359.436c-2.117.851-3.452 2.886-3.452 5.545l.002-.024l-.001.024c0 .931.169 1.783.479 2.536c-.452.985-1.143 1.509-2.046 1.509c-1.087 0-1.804-.63-1.806-2.06V9.477h2.546c.588 0 .979-.348.979-.848s-.39-.848-.98-.848H2.09V5.563c0-.653-.435-1.088-1.044-1.088C.435 4.475 0 4.911 0 5.563v10.285c0 2.393 1.37 3.655 3.7 3.655c.486.001.97-.08 1.43-.24h.005a3.5 3.5 0 0 0 1.81-1.514c1.034 1.117 2.565 1.775 4.48 1.775c.999 0 1.868-.195 2.65-.607h.003c1.588-.827 2.72-2.502 3.503-5.068l.457-1.5a3 3 0 0 1-.162-.234c.308.492.785.953 1.468 1.43l1.631 1.13c.244.17.463.34.668.51c.289.322.378.67.378 1.078c0 .935-.74 1.566-1.807 1.566c-1.022 0-1.893-.522-2.371-.522s-.806.325-.806.804c0 .348.174.63.632.848c.631.304 1.653.566 2.567.566c1.153 0 2.111-.348 2.785-.957a2 2 0 0 0 .156-.161A3.1 3.1 0 0 0 24 16.262"/>
       </svg>
       <span class="tcs">TCS</span>
     </div>
-    <div class="logo-item">
-      <svg width="32" height="32" viewBox="0 0 24 24" role="img" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#007CC3">
-        <path d="M19.6 7.1c-1.2 0-2.2.4-3 1.2-.8.8-1.2 1.8-1.2 3s.4 2.2 1.2 3c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2c.8-.8 1.2-1.8 1.2-3s-.4-2.2-1.2-3c-.8-.8-1.8-1.2-3-1.2zm0 6.2c-.6 0-1.1-.2-1.5-.6-.4-.4-.6-.9-.6-1.5s.2-1.1.6-1.5c.4-.4.9-.6 1.5-.6s1.1.2 1.5.6c.4.4.6.9.6 1.5s-.2 1.1-.6 1.5c-.4.4-.9.6-1.5.6zM2.2 7.3h7.9v2H7.3v6H5.1v-6H2.2v-2zm10.5 0h2.1v8h-2.1v-8zm0-2.6h2.1v1.7h-2.1V4.7z"/>
-      </svg>
-      <span class="infosys">Infosys</span>
-    </div>
-
-    <!-- Duplicate -->
-    <div class="logo-item">
+        <div class="logo-item">
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-google" viewBox="0 0 16 16" aria-hidden="true" style="color:#4285F4">
         <path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z"/>
       </svg>
@@ -187,32 +197,25 @@ int main() {
       </svg>
       <span class="flipkart">Flipkart</span>
     </div>
-    <div class="logo-item"><img src="https://logo.clearbit.com/adobe.com" alt="Adobe"><span class="adobe">Adobe</span></div>
-    <div class="logo-item">
-      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="color:#E31837">
+        <div class="logo-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="color:#14a1e2">
         <path fill="currentColor" d="M24 16.262c0-1.305-.522-2.174-1.827-3.088l-1.785-1.24c-.033-.022-.06-.045-.092-.068c-.629-.473-.91-.912-.91-1.43c0-.696.567-1.13 1.371-1.13c1.022 0 1.503.477 2.111.477c.479 0 .805-.326.805-.804c0-.348-.174-.631-.631-.848c-.718-.348-1.503-.48-2.35-.48c-.892 0-1.676.262-2.241.697v-.001a4 4 0 0 0-.326.283l-.008.01c-.65.695-1.19 1.714-1.623 3.145l-.501 1.652c-.893 2.912-2.306 4.304-4.504 4.304c-2.415 0-3.938-1.675-3.938-4.153v.026v-.025c0-2.468 1.509-4.159 3.69-4.174l.03-.002a4.9 4.9 0 0 1 2.089.457c.282.13.522.174.74.174c.1 0 .192-.017.279-.041c.362-.103.592-.408.592-.83c0-.326-.196-.653-.653-.87c-.827-.414-1.894-.653-3.046-.653c-.86 0-1.653.152-2.359.436c-2.117.851-3.452 2.886-3.452 5.545l.002-.024l-.001.024c0 .931.169 1.783.479 2.536c-.452.985-1.143 1.509-2.046 1.509c-1.087 0-1.804-.63-1.806-2.06V9.477h2.546c.588 0 .979-.348.979-.848s-.39-.848-.98-.848H2.09V5.563c0-.653-.435-1.088-1.044-1.088C.435 4.475 0 4.911 0 5.563v10.285c0 2.393 1.37 3.655 3.7 3.655c.486.001.97-.08 1.43-.24h.005a3.5 3.5 0 0 0 1.81-1.514c1.034 1.117 2.565 1.775 4.48 1.775c.999 0 1.868-.195 2.65-.607h.003c1.588-.827 2.72-2.502 3.503-5.068l.457-1.5a3 3 0 0 1-.162-.234c.308.492.785.953 1.468 1.43l1.631 1.13c.244.17.463.34.668.51c.289.322.378.67.378 1.078c0 .935-.74 1.566-1.807 1.566c-1.022 0-1.893-.522-2.371-.522s-.806.325-.806.804c0 .348.174.63.632.848c.631.304 1.653.566 2.567.566c1.153 0 2.111-.348 2.785-.957a2 2 0 0 0 .156-.161A3.1 3.1 0 0 0 24 16.262"/>
       </svg>
       <span class="tcs">TCS</span>
     </div>
-    <div class="logo-item">
-      <svg width="32" height="32" viewBox="0 0 24 24" role="img" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#007CC3">
-        <path d="M19.6 7.1c-1.2 0-2.2.4-3 1.2-.8.8-1.2 1.8-1.2 3s.4 2.2 1.2 3c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2c.8-.8 1.2-1.8 1.2-3s-.4-2.2-1.2-3c-.8-.8-1.8-1.2-3-1.2zm0 6.2c-.6 0-1.1-.2-1.5-.6-.4-.4-.6-.9-.6-1.5s.2-1.1.6-1.5c.4-.4.9-.6 1.5-.6s1.1.2 1.5.6c.4.4.6.9.6 1.5s-.2 1.1-.6 1.5c-.4.4-.9.6-1.5.6zM2.2 7.3h7.9v2H7.3v6H5.1v-6H2.2v-2zm10.5 0h2.1v8h-2.1v-8zm0-2.6h2.1v1.7h-2.1V4.7z"/>
-      </svg>
-      <span class="infosys">Infosys</span>
-    </div>
-
-  </div></div>
-</div><section id="roadmap" class="container py-5">
+      </div></div>
+</div>
+<section id="roadmap" class="container py-5">
 <h2 class="fw-bold text-center mb-4">🗺️ Learning Roadmap</h2>
 <div class="row text-center g-3">
-<div class="col-md"><div class="bg-white rounded-4 shadow-sm p-4 h-100"><h4>01</h4><b>Foundations</b><p class="small">C Basics, Variables</p></div></div>
-<div class="col-md"><div class="bg-white rounded-4 shadow-sm p-4 h-100"><h4>02</h4><b>Logic Building</b><p class="small">Loops, Functions, Arrays</p></div></div>
-<div class="col-md"><div class="bg-white rounded-4 shadow-sm p-4 h-100"><h4>03</h4><b>Core C++</b><p class="small">Pointers, OOP, STL</p></div></div>
-<div class="col-md"><div class="bg-white rounded-4 shadow-sm p-4 h-100"><h4>04</h4><b>DSA Mastery</b><p class="small">Stack, Queue, Sorting</p></div></div>
+<div class="col-md"><div class=" bg-primary text-white rounded-4 shadow-sm p-4 h-100"><h4>01</h4><b>Foundations</b><p class="small">C Basics, Variables</p></div></div>
+<div class="col-md"><div class=" bg-primary text-white rounded-4 shadow-sm p-4 h-100"><h4>02</h4><b>Logic Building</b><p class="small">Loops, Functions, Arrays</p></div></div>
+<div class="col-md"><div class=" bg-primary text-white rounded-4 shadow-sm p-4 h-100"><h4>03</h4><b>Core C++</b><p class="small">Pointers, OOP, STL</p></div></div>
+<div class="col-md"><div class=" bg-primary text-white rounded-4 shadow-sm p-4 h-100"><h4>04</h4><b>DSA Mastery</b><p class="small">Stack, Queue, Sorting</p></div></div>
 <div class="col-md"><div class="bg-primary text-white rounded-4 shadow-sm p-4 h-100"><h4>05</h4><b>Build & Get Hired</b><p class="small">Project + Interview Prep</p></div></div>
 </div></section>
 <section id="syllabus" class="container pb-5">
-<div class="text-center mb-4"><span class="badge bg-primary-subtle rounded-pill px-3 py-2">COURSE SYLLABUS</span>
+<div class="text-center mb-4"><span class="badge text-light bg-danger-subtle rounded-pill px-3 py-2">COURSE SYLLABUS</span>
 <h2 class="fw-bold display-6 mt-2">C & C++ Syllabus <span class="text-primary">9 Models</span></h2>
 <p class="text-muted">Concepts • Activities • Deliverables</p></div>
 <div class="row g-4" id="cards"></div>
